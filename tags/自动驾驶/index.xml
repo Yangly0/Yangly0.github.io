@@ -104,6 +104,11 @@
 &lt;blockquote&gt;
 &lt;p&gt;&lt;a href=&#34;https://zhuanlan.zhihu.com/p/567880155&#34;&gt;https://zhuanlan.zhihu.com/p/567880155&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
+&lt;h2 id=&#34;bev-优势-是类比特征融合&#34;&gt;BEV 优势 是类比特征融合&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;后融合的问题：&lt;a href=&#34;https://blog.csdn.net/weixin_43163941/article/details/148685632&#34;&gt;link&lt;/a&gt;，跨视角目标截断，信息损失（结构化），先验假设（感知误差，运动目标模型）&lt;/li&gt;
+&lt;li&gt;BEV 可以实现深度估计，&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h3 id=&#34;occ&#34;&gt;OCC&lt;/h3&gt;
 &lt;p&gt;&lt;a href=&#34;https://github.com/Charmve/OccNet-Course&#34;&gt;https://github.com/Charmve/OccNet-Course&lt;/a&gt;&lt;/p&gt;
 &lt;h3 id=&#34;综述&#34;&gt;综述&lt;/h3&gt;

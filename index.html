@@ -78,7 +78,7 @@
   ]
 }
 </script>
-	<meta name="generator" content="Hugo 0.170.1">
+	<meta name="generator" content="Hugo 0.171.0">
 </head>
 <body class="list" id="top">
     <header class="header">
@@ -133,6 +133,30 @@
 </div>
 
     </footer>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Sparse4D v1(2022/11)
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Sparse4D: Multi-view 3D Object Detection with Sparse Spatial-Temporal Fusion
+论文链接：https://arxiv.org/pdf/2211.10581
+代码链接：https://github.com/linxuewu/Sparse4D
+参考：https://zhuanlan.zhihu.com/p/637096473
+整个模型架构：多视图先经过Backbone&#43;FPN提取多视角&#43;多尺度&#43;多时序的2D图像特征，再进行6层的Transformer解码Decoder操作提取实例级特征，然后再通过实例级深度重加权模块微调结果，最后接任务检测头。
+这里把Transformer的Cross attention部分换成了Deformable 4D Aggregation算子，从而提取时间和空间的融合特征 实例级深度重加权模块 Deformable 4D Aggregation 可变形 4D 聚合模块：实例特征质量决定稀疏感知系统表现，该模块以稀疏特征采样与层次化特征融合，来构建空间与时间维度上的高质量实例特征。
+4D关键点生成：见图a部分，
+第一步是对于每个实例候选anchor框，从单一点扩展到多关键点以采样更精细特征.这些关键点分为两部分，（1）一部分是固定关键点 k_{F}，表征几何先验信息，放置在anchor框的中心和6个面的中心；（2）另一部分是可学习关键点k_{L}，表征自适应特性，通过网络学习实例的最具表征能力的特征，实现上以实例特征经过子网络预测3D坐标，再计算对应偏移量，用yaw角的旋转矩阵变化，最后以anchor的尺寸和中心位置实现缩放和平移，从而得到可学习关键点的3D坐标。 第二步是关键点的时序扩展，以提高深度估计精度，实现上采用常速运动模型，按ahncor的速度向量计算当前帧t_{0}的3D关键点在历史帧t的位置（这里t0和t应该是时间序列的索引，dt表示时间间隔）。 再结合自车的运动信息（旋转矩阵和平移矩阵），将这些点统一映射到历史帧坐标系中。 最终每个 anchor 都能得到一组随时间延展的关键点集合，从而可以通过当前帧提取到不同时序上同一个实例的特征，实现时序上对齐并聚合不同帧的特征。 特征采样：图b部分，将4D关键点投影到多时间戳/视角/尺度的图像特征图上，并采样相应的特征。例如，我们可能有一个高分辨率的前视图图像特征图和一个低分辨率的后视图图像特征图。我们将关键点投影到这些特征图上，采样得到每个关键点对应的特征向量。这些特征向量可能包含颜色、纹理、形状等信息，用于描述车辆的外观。
+分层特征融合：图c部分，把采样后的特征，按不同 “质量”（比如清晰度、运动显著性 ）或 “尺度”（比如大目标、小目标 ）拆成多组（multi-quality/multi-scale ），用 Group Weights 预测每组特征的 “重要性权重”（比如运动剧烈的帧权重高 ），先对每组用 Linear（线性变换）调整维度，再通过 Aggregate（聚合）逐层融合，最后用 Temporal Fusion（时序融合）&#43; Linear 输出最终的 实例特征（用于识别、分类等任务 ）
+–anchor格式为[x,y,z, l, w, h, sin yaw , cos yaw ,vx, vy], refine offset为A[x,y,z, l, w, h, sin yaw , cos yaw ,vx, vy]
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-30T10:51:41+00:00'>2026年11月30日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
+  <a class="entry-link" aria-label="post link to Sparse4D v1(2022/11)" href="https://yangly0.github.io/posts/20261130105141/"></a>
 </article>
 
 <article class="post-entry"> 
@@ -334,52 +358,6 @@ DeepLab V3 DeepLab V3：Rethinking Atrous Convolution for Semantic Image Segment
 
 <span title='2026-11-02T16:15:47+00:00'>2026年11月2日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
   <a class="entry-link" aria-label="post link to 论文阅读之图像分割" href="https://yangly0.github.io/posts/20261102161547/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">论文阅读之2D目标检测
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>计算机视觉之目标检测 https://www.zhihu.com/column/c_1825558830546808832
-Deformable DETR(2020/10) 论文链接：https://arxiv.org/abs/2010.04159
-参考论文：https://zhuanlan.zhihu.com/p/372116181
-论文想解决DETR收敛慢而且能够处理的特征分辨率有限的问题，从而提出了稀疏采样的注意力机制。
-Multi-Scale Features &amp; Scale-Level Embedding，采用一个可学习的位置编码参数，再和position embedding 相加得到完整的位置信息，用于解决多层特征的位置编码。
-Deformable Attention(&amp; Multi-Scale)，对于每个query，仅在全局位置中采样部分位置的key，并且value也是基于这些位置进行采样插值得到的，最后将这个局部&amp;稀疏的注意力权重施加在对应的value上。如，可变形卷积一样，位置偏移是可学习的，由query经过全连接层得到。并且，注意力权重也一样，直接由query经过全连接层得到。同时，在K个采样点之间归一化，而非像Transformer般是由query与key交互计算得出的。
-DETR(2020/05) DETR：End-to-End Object Detection with Transformers
-论文链接：https://arxiv.org/abs/2005.12872
-代码链接：https://github.com/facebookresearch/detr
-参考：https://zhuanlan.zhihu.com/p/430198800
-概述：该论文提出 DETR 的端到端目标检测框架，将目标检测转化为直接集合预测问题，通过 Transformer 编解码器与二分图匹配全局损失，实现端到端检测，并可扩展至全景分割，性能比肩 Faster RCNN 且无需手工设计组件。
-疑惑：按照李沐老师读论文的方式，“首先先问一下自己，如果是你来做，会怎样实现这一思想？”或者说，“看完论文的Abstract之后，我思考一番产生了怎样的疑惑？”我的问题点是，（1）集合预测问题如何定义？（2）集合的全局损失如何实现？（3）Transformer如何实现？
-带着以上疑惑，我们来逐渐拆解DETR。
-集合预测：
-利用深度学习模型输出具有无序性、可变长度且需避免重复的元素集合，核心需解决无序性带来的损失函数设计（如基于匈牙利算法的二分匹配损失）、重复元素抑制及动态长度建模等问题。目标检测：预测图像中所有目标的位置和类别（每个目标是集合中的一个元素）
-业界上，无标准深度学习模型的集合预测，类似的是多标签分类
-无重复约束，集合元素需唯一，问题点是目标检测中不会对同一物体预测多个重复框，老方法是NMS，新方法是全局推理机制
-不变性，导致的损失函数设计困难：传统损失函数（如分类交叉熵）依赖元素顺序，而集合没有固定顺序，需要设计排列不变（permutation-invariant） 的损失函数（例如通过匈牙利算法进行二分匹配，确保预测与真实标签的最优对应）。
-可变长度，预设最大集合大小（如 100），模型输出固定数量的元素，其中真实元素用有效标签，多余部分用 “空（no object）” 标签标记。推理时过滤掉 “空元素” 即可。
-模型结构：
-（1）Backbone：采用CNN网络提取图像特征，实现上用ResNet-50网络，下采样32倍，扩通道至2048维
-（2）Transformer：
-Encoder部分是标准的多头自注意层和前馈神经网络构成，但Encoder输入需要先用1x1 卷积降低图像特征通道到d维再合并HW维度生成Sequence，每一编码层还增加固定位置编码去解决排列不变性。
-position_embedding：图像如何编码？以mask（NxHxW）为对象，xy方向分别编码再stack一起。
-三角编码 &#43; learning编码
-Decoder部分是参考标准的Transformer结构，以多头交叉注意力层解码dxN维 Embedding，差异点是在每一个解码层并行解码N个目标，每一解码层增加可学习的位置编码。
-利用所有对象之间的成对关系进行全局推理，同时能够将整张图像作为上下文来使用
-将提取的特征图送Transformer的encoder结构中进行自注意力的交互，获取特征图中每个像素和其他像素之间关系。decoder首先预设了N个查询，该N个查询首先进行自注意力机制除去模型中的冗余框，之后与来自Encoder的特征进行交互形成数量为N查询特征；
-（3）Prediction heads：用线性网络层预测N个固定长度的目标类别和边界框输出，N要远大于图片上包含的目标数量，用0表示不含对象的特殊类别。
-（4）Loss：每一个Decoder层，先增加一个共享层归一化操作，随后输入到一个共享参数的预测头，最后用匈牙利损失计算误差，其能优化每类别的目标数量的精度。
-CenterNet(2019/04) Objects as Points
-论文链接：https://arxiv.org/abs/1904.07850
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-02T16:10:39+00:00'>2026年11月2日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to 论文阅读之2D目标检测" href="https://yangly0.github.io/posts/20261102161039/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

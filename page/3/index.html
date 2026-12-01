@@ -78,7 +78,7 @@
   ]
 }
 </script>
-	<meta name="generator" content="Hugo 0.170.1">
+	<meta name="generator" content="Hugo 0.171.0">
 </head>
 <body class="list" id="top">
     <header class="header">
@@ -101,6 +101,25 @@
     </nav>
 </header>
 <main class="main"> 
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">如何搭建一个博客系统？
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>本文是介绍了如何快速搭建一个 hugo 博客网站，设置 PaperMod 主题，并构建一个自动发布的博客系统。
+0x01 快速开始 1、软件安装：软件包链接Releases · gohugoio/hugo，建议安装带extended的扩展版本。
+# 下载 wget hugo_extended_0.xxx.x_linux-amd64.deb # 安装 sudo dpkg -i hugo_extended_0.xxx.x_linux-amd64.deb # 验证 hugo version 2、博客发布，访问http://localhost:1313/，查看渲染的博客内容。
+# 创建博客站点，yaml配置方式，默认是toml配置方式 hugo new site blog --format yaml # 进入博客 cd blog # 创建文章 hugo new posts/first_post.md # 博客发布 hugo server --disableFastRender --navigateToChanged --environment pruction --bind 0.0.0.0 0x02 适配主题 1、主题安装，主题库链接hugo-PaperMod，其他主题可以参考themes。
+# 进入博客 cd blog # 下载主题（依赖git，需要提前安装git） git init git submodule add --depth=1 https://github.com/adityatelange/hugo-PaperMod.git themes/PaperMod 2、主题适配，参考hugo-PaperMod文档，手动复制config.yml内容到 hugo.yaml，注意提前备份hugo.yaml。
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-11-23T21:51:51+00:00'>2024年11月23日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
+  <a class="entry-link" aria-label="post link to 如何搭建一个博客系统？" href="https://yangly0.github.io/posts/20241123215151/"></a>
+</article>
 
 <article class="post-entry"> 
   <header class="entry-header">

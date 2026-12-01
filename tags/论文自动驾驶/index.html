@@ -5,11 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>#论文 | 所见所思</title>
+<title>论文，自动驾驶 | 所见所思</title>
 <meta name="keywords" content="">
 <meta name="description" content="个人博客">
 <meta name="author" content="Yangly">
-<link rel="canonical" href="https://yangly0.github.io/tags/%23%E8%AE%BA%E6%96%87/">
+<link rel="canonical" href="https://yangly0.github.io/tags/%E8%AE%BA%E6%96%87%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.css" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://yangly0.github.io/images/avatar.webp">
 <link rel="icon" type="image/png" sizes="16x16" href="https://yangly0.github.io/favicon-16x16.png">
@@ -18,8 +18,8 @@
 <link rel="mask-icon" href="https://yangly0.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" type="application/rss+xml" href="https://yangly0.github.io/tags/%23%E8%AE%BA%E6%96%87/index.xml" title="rss">
-<link rel="alternate" hreflang="zh" href="https://yangly0.github.io/tags/%23%E8%AE%BA%E6%96%87/">
+<link rel="alternate" type="application/rss+xml" href="https://yangly0.github.io/tags/%E8%AE%BA%E6%96%87%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6/index.xml" title="rss">
+<link rel="alternate" hreflang="zh" href="https://yangly0.github.io/tags/%E8%AE%BA%E6%96%87%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6/">
 <noscript>
     <style>
         #theme-toggle,
@@ -52,9 +52,9 @@
         });
     });
 </script> 
-<meta property="og:url" content="https://yangly0.github.io/tags/%23%E8%AE%BA%E6%96%87/">
+<meta property="og:url" content="https://yangly0.github.io/tags/%E8%AE%BA%E6%96%87%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6/">
   <meta property="og:site_name" content="所见所思">
-  <meta property="og:title" content="#论文">
+  <meta property="og:title" content="论文，自动驾驶">
   <meta property="og:description" content="个人博客">
   <meta property="og:locale" content="zh">
   <meta property="og:type" content="website">
@@ -62,7 +62,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://yangly0.github.io/images/avatar.webp">
-  <meta name="twitter:title" content="#论文">
+  <meta name="twitter:title" content="论文，自动驾驶">
   <meta name="twitter:description" content="个人博客">
 
 </head>
@@ -100,8 +100,8 @@
     </svg>
 </nav>
   <h1>
-    #论文
-    <a href="/tags/%23%E8%AE%BA%E6%96%87/index.xml" title="RSS" aria-label="RSS">
+    论文，自动驾驶
+    <a href="/tags/%E8%AE%BA%E6%96%87%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6/index.xml" title="RSS" aria-label="RSS">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" height="23">
         <path d="M4 11a9 9 0 0 1 9 9" />
@@ -114,23 +114,26 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">LSS: Lift, Splat, Shoot: Encoding Images from  Arbitrary Camera Rigs by Implicitly  Unprojecting to 3D
+    <h2 class="entry-hint-parent">Sparse4D v1(2022/11)
     </h2>
   </header>
   <div class="entry-content">
-    <p>
-LSS，它的核心思想：参考视锥体原理，将图像上的每个点看作是相机发射的一条射线在空间中的投射。这条射线在3D空间中具体位置可以根据相机内外参获得，在这条射线上会去采样很多点，对于每个点去估计一个深度的置信度（即这个深度位置有物体的概率）。射线整体上的深度置信度，通过softmax归一化为1。我们将图像上这个点的特征乘上射线上每个点的置信度，就可以获得射线上每个点的特征。
-LSS 显示预测离散的深度信息，以深度信息和2D特征计算BEV特征，最后对BEV特征预测轨迹。具体的实现，
-1、EfficientNet魔改
-（1）先是Stem层的Rule被Swish替换，第一个好处是梯度流动更平滑，第二个好处是输入归一化的RGB图像，再经过3x3卷积层，本身输入像数值范围在0到1或者-1到1之间，输出特征会包含大量的负值，swish会保留负值微小贡献，从而使信息保留更完整；第三是NAS搜索发现的最优选择，论文在MobileNetV2上提升0.5点；第四是计算上从Rule的1次比较Ops到Swish的3次Ops（1次exp&#43;1次除法&#43;1次乘法），Stem只执行一次，开销可忽略。 （2）再是drop_connect_rate，以i/L概率调整跨层连接输出，这里有两个细节点，第一个点是以递增概率实现，因为浅层是边缘、纹理、颜色等基础特征，对所有任务都重要，丢弃会破坏底层表示，高层是语义、物体概率等高级特征，更抽象，冗余度高，强制学习鲁棒性；第二个点是网络不能过度依赖某一层，必须学习冗余路径；整体表现上训练稍慢 (~5% 更多 epochs 收敛)，但测试集精度提升 1-2%，深度估计更鲁棒 (对天气、光照变化)； （3） 轻量化的 FPN架构，对5x特征上采样，最后同4x concat在一起，再接两个3x3 CBL。 2、Lift过程：以1x1卷积预测D个深度bin &#43; C个特征通道，再从通道维度上分离二者，对深度bin进行softmax归一化得到深度概率分布，用深度概率乘以特征，最后输出深度概率和带深度信息的特征。
-3、Splat过程：pilar 补充一点，目标是BEV特征，BEV特征就是顶，LSS是从点出发，逐步求解出BEV特征，因此叫做自底向上方法。
-参考：LSS(2020年ECCV) 类的思路进行图像深度估计
-</p>
+    <p>Sparse4D: Multi-view 3D Object Detection with Sparse Spatial-Temporal Fusion
+论文链接：https://arxiv.org/pdf/2211.10581
+代码链接：https://github.com/linxuewu/Sparse4D
+参考：https://zhuanlan.zhihu.com/p/637096473
+整个模型架构：多视图先经过Backbone&#43;FPN提取多视角&#43;多尺度&#43;多时序的2D图像特征，再进行6层的Transformer解码Decoder操作提取实例级特征，然后再通过实例级深度重加权模块微调结果，最后接任务检测头。
+这里把Transformer的Cross attention部分换成了Deformable 4D Aggregation算子，从而提取时间和空间的融合特征 实例级深度重加权模块 Deformable 4D Aggregation 可变形 4D 聚合模块：实例特征质量决定稀疏感知系统表现，该模块以稀疏特征采样与层次化特征融合，来构建空间与时间维度上的高质量实例特征。
+4D关键点生成：见图a部分，
+第一步是对于每个实例候选anchor框，从单一点扩展到多关键点以采样更精细特征.这些关键点分为两部分，（1）一部分是固定关键点 k_{F}，表征几何先验信息，放置在anchor框的中心和6个面的中心；（2）另一部分是可学习关键点k_{L}，表征自适应特性，通过网络学习实例的最具表征能力的特征，实现上以实例特征经过子网络预测3D坐标，再计算对应偏移量，用yaw角的旋转矩阵变化，最后以anchor的尺寸和中心位置实现缩放和平移，从而得到可学习关键点的3D坐标。 第二步是关键点的时序扩展，以提高深度估计精度，实现上采用常速运动模型，按ahncor的速度向量计算当前帧t_{0}的3D关键点在历史帧t的位置（这里t0和t应该是时间序列的索引，dt表示时间间隔）。 再结合自车的运动信息（旋转矩阵和平移矩阵），将这些点统一映射到历史帧坐标系中。 最终每个 anchor 都能得到一组随时间延展的关键点集合，从而可以通过当前帧提取到不同时序上同一个实例的特征，实现时序上对齐并聚合不同帧的特征。 特征采样：图b部分，将4D关键点投影到多时间戳/视角/尺度的图像特征图上，并采样相应的特征。例如，我们可能有一个高分辨率的前视图图像特征图和一个低分辨率的后视图图像特征图。我们将关键点投影到这些特征图上，采样得到每个关键点对应的特征向量。这些特征向量可能包含颜色、纹理、形状等信息，用于描述车辆的外观。
+分层特征融合：图c部分，把采样后的特征，按不同 “质量”（比如清晰度、运动显著性 ）或 “尺度”（比如大目标、小目标 ）拆成多组（multi-quality/multi-scale ），用 Group Weights 预测每组特征的 “重要性权重”（比如运动剧烈的帧权重高 ），先对每组用 Linear（线性变换）调整维度，再通过 Aggregate（聚合）逐层融合，最后用 Temporal Fusion（时序融合）&#43; Linear 输出最终的 实例特征（用于识别、分类等任务 ）
+–anchor格式为[x,y,z, l, w, h, sin yaw , cos yaw ,vx, vy], refine offset为A[x,y,z, l, w, h, sin yaw , cos yaw ,vx, vy]
+...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-01-04T15:08:31+00:00'>2026年1月4日</span>&nbsp;·&nbsp;<span>Jonah Philion, Sanja Fidler</span></footer>
-  <a class="entry-link" aria-label="post link to LSS: Lift, Splat, Shoot: Encoding Images from  Arbitrary Camera Rigs by Implicitly  Unprojecting to 3D" href="https://yangly0.github.io/posts/20260104150831/"></a>
+<span title='2026-11-30T10:51:41+00:00'>2026年11月30日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
+  <a class="entry-link" aria-label="post link to Sparse4D v1(2022/11)" href="https://yangly0.github.io/posts/20261130105141/"></a>
 </article>
     </main>
     
