@@ -197,12 +197,12 @@ def adam(params, states, hyperparams): beta1, beta2, eps = 0.9, 0.99, 1e-6 for p
 
 </div>
   </header> 
-  <div class="post-content md-content"><p><img alt="image" loading="lazy" src="https://r2.yangly1993.top/1786800810864.png"></p>
+  <div class="post-content md-content"><p><img alt="image" decoding="async" loading="lazy" src="https://r2.yangly1993.top/1786800810864.png"></p>
 <p>来源：https://arxiv.org/abs/1412.6980</p>
 <p>Adam 在ICLR 2015年由 OpenAI 的 Diederik Kingma 和多伦多大学的 Jimmy Ba ，2025年被授予 the test of time awards 时间检验奖 ICLR 。</p>
 <p>Adam的全称是Adaptive Moment Estimation，是一种随机优化方法，结合动量法额RMSprop 算法，前者使用动量作为参数更新方向，后者自适应调整学习率来改进梯度下降。补充一下，该方法的优点，本身实现简单，计算高效，内存占有量少，同时还能解决解决包含很高噪声或稀疏梯度的问题，甚至适合解决含大规模数据和参数的优化问题。</p>
 <p>Adam的实现过程，见下图：先计算梯度，再更新梯度的指数滑动加权平均（动量，一阶矩）和梯度平方的指数滑动加权平均（二阶矩），再标准化来修正偏差，最后类似于RMSProp算法的方式重新缩放动量。那与RMSProp的差别点在于更新动量而不是梯度，同时缩放误差因子的$\epsilon$位置有区别，见<a href="https://zh.d2l.ai/chapter_optimization/adam.html">link</a>。</p>
-<p><img alt="image" loading="lazy" src="https://r2.yangly1993.top/1786789483727.png"></p>
+<p><img alt="image" decoding="async" loading="lazy" src="https://r2.yangly1993.top/1786789483727.png"></p>
 <p>详细代码：参考<a href="https://blog.csdn.net/weixin_43598687/article/details/129567864">link</a>,</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">adam</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">hyperparams</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">    <span class="n">beta1</span><span class="p">,</span> <span class="n">beta2</span><span class="p">,</span> <span class="n">eps</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">1e-6</span>

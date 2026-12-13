@@ -135,7 +135,7 @@
       <link>https://yangly0.github.io/posts/20250419150513/</link>
       <pubDate>Sat, 19 Apr 2025 15:05:13 +0000</pubDate>
       <guid>https://yangly0.github.io/posts/20250419150513/</guid>
-      <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;../resources/images/Pasted%20image%2020250419150524.png&#34;&gt;&lt;/p&gt;
+      <description>&lt;p&gt;&lt;img decoding=&#34;async&#34; loading=&#34;lazy&#34; src=&#34;../resources/images/Pasted%20image%2020250419150524.png&#34;&gt;&lt;/p&gt;
 &lt;p&gt;BEVFormer，从BEV空间的3D Query出发，得到参考点和采样点，再通过多相机的内外参投影到多视角2D图片上，和相应特征进行交互。但DETR3D的object queries是稀疏的，每个query代表一个可能的目标框，而BevFormer的bev queries是稠密的，大小为HxWxC，H,W为设定的bev特征尺度，每个query代表一个网格（grid）的查询，这样可以得到稠密的bev特征。&lt;/p&gt;
 &lt;p&gt;1、grid-shaped BEV queries&lt;/p&gt;
 &lt;p&gt;2、spatial cross-attention&lt;/p&gt;

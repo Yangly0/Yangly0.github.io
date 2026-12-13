@@ -177,11 +177,11 @@ AdamW，2017年的一篇论文（2019 ICLR），针对Adam &#43; L2正则项的�
 
 </div>
   </header> 
-  <div class="post-content md-content"><p><img alt="image" loading="lazy" src="https://r2.yangly1993.top/1786805649165.png"></p>
+  <div class="post-content md-content"><p><img alt="image" decoding="async" loading="lazy" src="https://r2.yangly1993.top/1786805649165.png"></p>
 <p>来源：https://arxiv.org/abs/1711.05101</p>
 <p>AdamW，2017年的一篇论文（2019 ICLR），针对Adam + L2正则项的权重衰减与自适应学习率之间的冲突问题，将权重衰减从梯度更新中解耦，再到权重更新中应用。</p>
 <p>具体的实现，参考<a href="https://github.com/luhengshiwo/LLMForEverybody/blob/main/01-%E7%AC%AC%E4%B8%80%E7%AB%A0-%E9%A2%84%E8%AE%AD%E7%BB%83/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E4%BC%98%E5%8C%96%E5%99%A8%EF%BC%88%E5%8D%81%E4%B8%80%EF%BC%89AdamW.md">link</a>，在AdamW中，权重衰减 $\lambda$ 是乘以学习率 $\eta_t$ 后从参数中减去的，而不是加到梯度上。这种方法被认为可以更好地控制模型的复杂度，防止过拟合，并且在许多情况下可以提高模型的性能。</p>
-<p><img alt="image" loading="lazy" src="https://r2.yangly1993.top/1786805758420.png"></p>
+<p><img alt="image" decoding="async" loading="lazy" src="https://r2.yangly1993.top/1786805758420.png"></p>
 
 
   </div>

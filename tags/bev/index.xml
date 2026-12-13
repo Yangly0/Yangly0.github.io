@@ -19,7 +19,7 @@
       <link>https://yangly0.github.io/posts/20260104150831/</link>
       <pubDate>Sun, 04 Jan 2026 15:08:31 +0000</pubDate>
       <guid>https://yangly0.github.io/posts/20260104150831/</guid>
-      <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://pic1.zhimg.com/v2-7a2c6563d74f9a3a4a78bd3e2f2ea900_r.jpg&#34;&gt;&lt;/p&gt;
+      <description>&lt;p&gt;&lt;img decoding=&#34;async&#34; loading=&#34;lazy&#34; src=&#34;https://pic1.zhimg.com/v2-7a2c6563d74f9a3a4a78bd3e2f2ea900_r.jpg&#34;&gt;&lt;/p&gt;
 &lt;p&gt;LSS，它的核心思想：参考视锥体原理，将图像上的每个点看作是相机发射的一条射线在空间中的投射。这条射线在3D空间中具体位置可以根据相机内外参获得，在这条射线上会去采样很多点，对于每个点去估计一个深度的置信度（即这个深度位置有物体的概率）。射线整体上的深度置信度，通过softmax归一化为1。我们将图像上这个点的特征乘上射线上每个点的置信度，就可以获得射线上每个点的特征。&lt;/p&gt;
 &lt;p&gt;LSS 显示预测离散的深度信息，以深度信息和2D特征计算BEV特征，最后对BEV特征预测轨迹。具体的实现，&lt;/p&gt;
 &lt;p&gt;1、EfficientNet魔改&lt;/p&gt;
