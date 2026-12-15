@@ -124,234 +124,64 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Sparse4D v1(2022/11)
+    <h2 class="entry-hint-parent">装机
     </h2>
   </header>
   <div class="entry-content">
-    <p>Sparse4D: Multi-view 3D Object Detection with Sparse Spatial-Temporal Fusion
-论文链接：https://arxiv.org/pdf/2211.10581
-代码链接：https://github.com/linxuewu/Sparse4D
-参考：https://zhuanlan.zhihu.com/p/637096473
-整个模型架构：多视图先经过Backbone&#43;FPN提取多视角&#43;多尺度&#43;多时序的2D图像特征，再进行6层的Transformer解码Decoder操作提取实例级特征，然后再通过实例级深度重加权模块微调结果，最后接任务检测头。
-这里把Transformer的Cross attention部分换成了Deformable 4D Aggregation算子，从而提取时间和空间的融合特征 实例级深度重加权模块 Deformable 4D Aggregation 可变形 4D 聚合模块：实例特征质量决定稀疏感知系统表现，该模块以稀疏特征采样与层次化特征融合，来构建空间与时间维度上的高质量实例特征。
-4D关键点生成：见图a部分，
-第一步是对于每个实例候选anchor框，从单一点扩展到多关键点以采样更精细特征.这些关键点分为两部分，（1）一部分是固定关键点 k_{F}，表征几何先验信息，放置在anchor框的中心和6个面的中心；（2）另一部分是可学习关键点k_{L}，表征自适应特性，通过网络学习实例的最具表征能力的特征，实现上以实例特征经过子网络预测3D坐标，再计算对应偏移量，用yaw角的旋转矩阵变化，最后以anchor的尺寸和中心位置实现缩放和平移，从而得到可学习关键点的3D坐标。 第二步是关键点的时序扩展，以提高深度估计精度，实现上采用常速运动模型，按ahncor的速度向量计算当前帧t_{0}的3D关键点在历史帧t的位置（这里t0和t应该是时间序列的索引，dt表示时间间隔）。 再结合自车的运动信息（旋转矩阵和平移矩阵），将这些点统一映射到历史帧坐标系中。 最终每个 anchor 都能得到一组随时间延展的关键点集合，从而可以通过当前帧提取到不同时序上同一个实例的特征，实现时序上对齐并聚合不同帧的特征。 特征采样：图b部分，将4D关键点投影到多时间戳/视角/尺度的图像特征图上，并采样相应的特征。例如，我们可能有一个高分辨率的前视图图像特征图和一个低分辨率的后视图图像特征图。我们将关键点投影到这些特征图上，采样得到每个关键点对应的特征向量。这些特征向量可能包含颜色、纹理、形状等信息，用于描述车辆的外观。
-分层特征融合：图c部分，把采样后的特征，按不同 “质量”（比如清晰度、运动显著性 ）或 “尺度”（比如大目标、小目标 ）拆成多组（multi-quality/multi-scale ），用 Group Weights 预测每组特征的 “重要性权重”（比如运动剧烈的帧权重高 ），先对每组用 Linear（线性变换）调整维度，再通过 Aggregate（聚合）逐层融合，最后用 Temporal Fusion（时序融合）&#43; Linear 输出最终的 实例特征（用于识别、分类等任务 ）
-–anchor格式为[x,y,z, l, w, h, sin yaw , cos yaw ,vx, vy], refine offset为A[x,y,z, l, w, h, sin yaw , cos yaw ,vx, vy]
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-30T10:51:41+00:00'>2026年11月30日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to Sparse4D v1(2022/11)" href="https://yangly0.github.io/posts/20261130105141/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">OCC3D占用预测感知
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>数据层面 1、OCC真值生成 原始的LiDAR点云稀疏、有遮挡，且动静态物体分离与体素化存在挑战。当前有SurroundOcc、Occ3D等
+    <p>硬件装机 方案一：DIY https://www.imsun.org/archives/1764.html
+方案二：零刻GTi15 Ultra 迷你主机&#43;零刻EX Pro扩展坞，外接技嘉风魔OC RTX 5070独立显卡 自己DIY台式机的人都放下了ATX台式的执念
+软件装机 个人使用软件：
+(win) vscode &#43; git &#43; obsidian &#43; typora &#43; clashverge &#43; Chrome (linux) vscode &#43; git &#43; zsh (linux) zsh-syntax-highlighting&#43; zsh-autosuggestions &#43; zsh-history-substring-search (win/linux) starship &#43; fzf &#43; zoxide/z &#43; eza Win 参考：https://zhuanlan.zhihu.com/p/678607774
+安装前，终端上运行winget settings命令，先设置如下安装路径，
+{ &#34;installBehavior&#34;: { &#34;scope&#34;: &#34;user&#34;, &#34;installLocation&#34;: &#34;D:\\DevTools&#34; } } 依次运行以下命令，安装对应的软件和配置：
+# 升级终端 winget install --id Microsoft.Powershell --source winget # node&amp;npm winget install -e --id OpenJS.NodeJS # restart node --version npm --version # npm install -g npm@latest # 更新npm版本 # Git winget install Git.Git # Vscode winget install Microsoft.VisualStudioCode # 7-ZIP winget install 7zip.7zip # Typora winget install appmakes.Typora # Obsidian winget install Obsidian.Obsidian # ClashVerge winget install ClashVergeRev.ClashVergeRev # IDM winget install Tonec.InternetDownloadManager # Chrome 手动安装 # winget install chrome ? # 自定义Prompt Starship winget install Starship.Starship Add-Content -Path $PROFILE -Value @&#39; # starship Invoke-Expression (&amp;starship init powershell) &#39;@ New-Item -ItemType Directory &#34;$env:USERPROFILE\.config&#34; -Force | Out-Null starship preset pure-preset -o &#34;$env:USERPROFILE\.config\starship.toml&#34; # 智能移动 zoxide winget install ajeetdsouza.zoxide Add-Content -Path $PROFILE -Value @&#39; # zoxide Invoke-Expression (&amp; { (zoxide init powershell | Out-String) }) function zi { cd (zoxide query -i | Out-String).Trim() } &#39;@ # 模糊搜索 winget install junegunn.fzf Install-Module PSFzf # 管理员权限 Add-Content -Path $PROFILE -Value @&#39; # fzf &amp; PSFzf Import-Module PSFzf Set-PsFzfOption -PSReadlineChordProvider &#39;Ctrl&#43;t&#39; -PSReadlineChordReverseHistory &#39;Ctrl&#43;r&#39; Set-PSReadLineKeyHandler -Key Tab -ScriptBlock { Invoke-FzfTabCompletion } &#39;@ # 语法高亮bat winget install sharkdp.bat # 高亮eza winget install eza-community.eza Add-Content -Path $PROFILE -Value @&#39; # eza function Get-DirectoryContent { eza --classify --color-scale --icons=always --group-directories-first --time-style iso @args } function Get-GitIgnoredDirectoryContent { Get-DirectoryContent --git-ignore --git --git-repos @args } Set-Alias -Name lsg -Value Get-GitIgnoredDirectoryContent function Get-DetialedGitIgnoredDirectoryContent { Get-GitIgnoredDirectoryContent --long @args } Set-Alias -Name llg -Value Get-DetialedGitIgnoredDirectoryContent &#39;@ Linux # 1、安装 Zsh sudo apt update &amp;&amp; sudo apt install zsh -y # 验证 Zsh zsh --version # 切换到 zsh（相当于重启终端） chsh -s $(which zsh) echo &#39; # zsh exec zsh &#39; &gt;&gt; ~/.bashshrc source ~/.bashrc # 2、Zsh主题 starship curl -sS https://starship.rs/install.sh | sh # 配置启动主题，写入以下内容到~/.zshrc echo &#39;eval &#34;$(starship init zsh)&#34;&#39; &gt;&gt; ~/.zshrc # 配置主题 pure mkdir -p ~/.config &amp;&amp; touch ~/.config/starship.toml starship preset pure-preset -o ~/.config/starship.toml source ~/.zshrc # --- pure mkdir -p &#34;$HOME/.zsh&#34; git clone https://github.com/sindresorhus/pure.git &#34;$HOME/.zsh/pure&#34; echo &#39; # pure fpath&#43;=($HOME/.zsh/pure) autoload -U promptinit; promptinit prompt pure &#39; &gt;&gt; ~/.zshrc # 3、Zsh 插件 mkdir -p ${ZSH_CUSTOM:-~/.zsh/plugins} # 命令高亮 zsh-syntax-highlighting git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-~/.zsh/plugins}/zsh-syntax-highlighting echo &#39; # zsh-syntax-highlighting source ${ZSH_CUSTOM:-~/.zsh/plugins}/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh &#39; &gt;&gt; ~/.zshrc # 自动补全 zsh-autosuggestions git clone --depth 1 https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.zsh/plugins}/zsh-autosuggestions echo &#39; # zsh-autosuggestions source ${ZSH_CUSTOM:-~/.zsh/plugins}/zsh-autosuggestions/zsh-autosuggestions.zsh &#39; &gt;&gt; ~/.zshrc # 历史命令 zsh-history-substring-search git clone --depth 1 https://github.com/zsh-users/zsh-history-substring-search ${ZSH_CUSTOM:-~/.zsh/plugins}/zsh-history-substring-search echo &#39; # zsh-history-substring-search source ~/.zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh bindkey &#34;$terminfo[kcuu1]&#34; history-substring-search-up bindkey &#34;$terminfo[kcud1]&#34; history-substring-search-down export HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1 export HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_FOUND=&#34;fg=green,bold&#34; &#39; &gt;&gt; ~/.zshrc # 模糊搜索 fzf git clone --depth 1 https://github.com/junegunn/fzf.git ${ZSH_CUSTOM:-~/.zsh/plugins}/fzf ${ZSH_CUSTOM:-~/.zsh/plugins}/fzf/install # sudo apt install fzf # echo &#34;source &lt;(fzf --zsh)&#34; &gt;&gt; ~/.zshrc # 智能移动 zoxide curl -sSfL https://ghproxy.net/https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh echo -e &#39; # zoxide export PATH=&#34;$HOME/.local/bin:$PATH&#34; eval &#34;$(zoxide init zsh)&#34; &#39; &gt;&gt; ~/.zshrc # (待定)智能移动 z git clone --depth 1 https://github.com/rupa/z.git ${ZSH_CUSTOM:-~/.zsh/plugins}/z echo &#39;# z source ~/.zsh/plugins/z/z.sh &#39; &gt;&gt; ~/.zshrc # 重启 source ~/.zshrc # eza sudo apt update sudo apt install -y gpg sudo mkdir -p /etc/apt/keyrings wget -qO- https://raw.githubusercontent.com/eza-community/eza/main/deb.asc | sudo gpg --dearmor -o /etc/apt/keyrings/gierens.gpg echo &#34;deb [signed-by=/etc/apt/keyrings/gierens.gpg] http://deb.gierens.de stable main&#34; | sudo tee /etc/apt/sources.list.d/gierens.list sudo chmod 644 /etc/apt/keyrings/gierens.gpg /etc/apt/sources.list.d/gierens.list sudo apt update sudo apt install -y eza Vscode: Github dark theme&#43;ClaudeCode &#43; GitLens
 </p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-11-15T05:12:42+00:00'>2026年11月15日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to OCC3D占用预测感知" href="https://yangly0.github.io/posts/20261115051242/"></a>
+<span title='2026-02-15T21:27:30+00:00'>2026年2月15日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
+  <a class="entry-link" aria-label="post link to 装机" href="https://yangly0.github.io/posts/20260215212730/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">自动驾驶之基础概念
+    <h2 class="entry-hint-parent">个人密码管理器vaultwarden
     </h2>
   </header>
   <div class="entry-content">
-    <p>【第1话：基础概念】自动驾驶扫盲 &#43; 功能缩写大全 &#43; 技术栈梳理 一、自动驾驶等级：SAE J3016 / 国标 GB/T 40429 分级（L0–L5） 级别 名称 谁开车 谁兜底 典型功能 L0 应急辅助 人 人 AEB、LDW、BSD L1 部分辅助 人&#43;系统（单维度） 人 ACC 或 LCC（二选一） L2 组合辅助 系统（横&#43;纵） 人 ACC&#43;LCC、NOA、APA L3 有条件自动 系统 系统ODD（设计运行域），人需接管 交通拥堵引导（TJP） L4 高度自动 系统 系统ODD（设计运行域），可不接管 Robotaxi、AVP L5 完全自动 系统 系统无ODD（设计运行域）限制 尚不存在 关键认知：L2 和 L3 的分水岭是责任归属。目前量产乘用车上所有 NOA/HPA/AVP 功能，无论多”智能”，法规上都属于 L2（AVP 若限定停车场 ODD 可算 L4）。L2→L3 的跨越难在责任界定、冗余硬件、法规准入三件事。
-二、自动驾驶功能：行车功能 vs 泊车功能，两大场景族技术栈有重叠但侧重不同 行车（Driving）—— 中高速、结构化道路 ACC（Adaptive Cruise Control）自适应巡航：只管纵向，实现跟车和定速功能。
-LCC（Lane Centering Control）车道居中：只管横向，沿车道线走。
+    <p>本文是自建vaultwarden，实现个人密码管理。
+描述 Vaultwarden，Bitwarden 客户端 API 的替代服务器实现，用 Rust 编写并与官方 Bitwarden 客户端兼容，非常适合运行官方资源密集型服务可能不理想的自托管部署。
+部署 部署请参考：Vaultwarden Wiki和中文版，建议Docker Compose &#43; Caddy部署，将Vaultwarden 服务器和代理都将请求重定向到正确的地方。
+1、安装Vaultwarden之前，先安装依赖环境 Docker 和Docker Compose。
+sudo curl -L &#34;https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)&#34; -o /usr/local/bin/docker-compose 2、配置Docker Compose。
+mkdir ~/vaultwarden cd ~/vaultwarden vim compose.yml 需要设置的几个点：
+Vaultwarden下image镜像为1.30.5，最新版本网页端无法登录； Vaultwarden下 environment 的 DOMAIN 域名； caddy下 environment 的DOMAIN 域名（和vaultwarden一致）和EMAIL邮件。 services: vaultwarden: image: vaultwarden/server:1.30.5 container_name: vaultwarden restart: always environment: DOMAIN: &#34;TODO1&#34; # 使用反向代理时必填您的域名 SIGNUPS_ALLOWED: &#34;true&#34; # 是否支持注册 volumes: - ~/vaultwarden:/data # 数据位置 caddy: image: caddy:2 container_name: caddy restart: always ports: - 80:80 # ACME HTTP-01 验证需要 - 443:443 - 443:443/udp # HTTP/3 需要 volumes: - ./Caddyfile:/etc/caddy/Caddyfile:ro - ./caddy-config:/config - ./caddy-data:/data - ./certificate.crt:/etc/caddy/certificate.crt - ./private.key:/etc/caddy/private.key environment: DOMAIN: &#34;TODO2&#34; # 您的域名，以 http 或 https 作为前缀 EMAIL: &#34;TODO3&#34; # 用于 ACME 注册的电子邮件地址 LOG_FILE: &#34;./data/access.loig&#34; 3、创建Caddyfile配置文件，内容不用修改。
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-11-02T20:09:10+00:00'>2026年11月2日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to 自动驾驶之基础概念" href="https://yangly0.github.io/posts/20261102200910/"></a>
+<span title='2025-02-11T22:01:59+00:00'>2025年2月11日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
+  <a class="entry-link" aria-label="post link to 个人密码管理器vaultwarden" href="https://yangly0.github.io/posts/20250211220159/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">论文阅读之世界模型
+    <h2 class="entry-hint-parent">如何搭建一个博客系统？
     </h2>
   </header>
   <div class="entry-content">
-    <p>World Model</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-02T17:38:55+00:00'>2026年11月2日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to 论文阅读之世界模型" href="https://yangly0.github.io/posts/20261102173855/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">论文阅读之VLM/VLA
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>VLM / VLA 参考：从“看懂”到“预判”：VLA&#43;世界模型如何重塑自动驾驶
-在自动驾驶领域，VLA模型将视觉语言模型所具备的语义理解和推理能力统一引入到驾驶决策。其本质是将VLM的“推理引擎&#34;与车辆驾驶的&#34;动作输出模块“整合在同一个架构中。
-典型的VLA模型由三大组件构成:
-视觉编码器负责接收多视角环视图像、LiDAR点云或BEV鸟瞰图特征，将原始环境信息编码为特征向量;
-VLM在海量图文数据上预训练后，拥有丰富的世界常识和推理能力，能理解交通标志、行人意图、场景语义等
-动作解码器则将VLM的推理结果映射为实际可执行的驾驶信号–方向盘转角、油门开度、刹车力度等。
-三者通过“多模态输入→ 统一编码与跨模态对齐- Transformer融合推理→ 动作解码输出”的完整链路，协同构成
-看见一理解一行动”的闭环。
-然而，VLA从理论走向车端量产的过程中，正面临工程实现与认知能力的双重瓶颈，
-工程层面，车载芯片算力不足与模型高算力需求之间的矛盾导致推理延迟难以稳定控制在安全阈值内，且高质 量多模态驾驶数据的采集与标注成本极为高昂。
-认知层面，VLA依赖的语言模型基于互联网图文预训练，其&#34;常识”与现实物理世界的动力学规律存在本质脱节 ——系统虽能理解交通标志的语义，却无法像人类一样直觉性地预判湿滑路面的刹车距离或行人的突发意图,。
-此外，跨模态特征对齐的固有困难以及决策过程缺乏形式化验证手段，进一步放大了系统在安全认证上的隐患。
-综合来看，这些短板使得当前的VLA模型虽然具备了“看得懂、说得清”的能力，却尚难独立胜任“开得稳、开得安全”
-的实时驾驶任务。
-OmniDrive-NVIDIA-CVPR 2025 ParkingWorld: End-to-End Autonomous Parking Reinforcement Learning from Corrective Experience in 3DGS Simulation 链接：https://arxiv.org/abs/2506.05667
-总结：
-</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-02T17:38:23+00:00'>2026年11月2日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to 论文阅读之VLM/VLA" href="https://yangly0.github.io/posts/20261102173823/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">论文阅读之自动驾驶端到端专题
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>端到端任务 https://arxiv.org/pdf/2605.25029
-(VAVAD,DriveVLM)
-DINO, RTRT-DETR
-MultiPark(2025/08) MultiPark: Multimodal Parking Transformer with Next-Segment Prediction
-https://arxiv.org/abs/2508.11537
-https://r2.yangly1993.top/1788143823899.png
-通用的BEV表征：2D图像特征 &#43; IPM投影到BEV空间 &#43; FSD/OCC 头 VAD v2 SparseDrive v2 SparseDrive v1 ParkingE2E(2024/08) ParkingE2E: Camera-based End-to-end Parking Network, from Images to Planning
-论文链接：https://arxiv.org/abs/2408.02061
-代码链接：https://github.com/qintonguav/ParkingE2E
-秦通团队，本文采用模仿学习方法，通过模仿人类驾驶轨迹，实现从 RGB 图像到路径规划的端到端规划。整体架构由编码器 &#43; 自回归轨迹解码器构成，（1）对于编码器，采用LSS方式提取BEV特征的相机编码器，以及对BEV空间下目标热力图提取目标车位特征的目标编码器，最后以目标车位特征以query，BEVC特征作为kv，结合位置编码，采用交叉注意机制得到融合特征；（2）对于解码器，受 Pix2seq启发，将轨迹规划视为序列预测问题，使用 Transformer 解码器逐步自回归地预测轨迹点。
-VAD(2023/03) VAD: Vectorized Scene Representation for Efficient Autonomous Driving
-基于矢量场景表征的端到端自动驾驶
-论文链接：https://arxiv.org/abs/2303.12077
-代码链接：https://github.com/hustvl/VAD
-参考：https://zhuanlan.zhihu.com/p/653308051
-论文整体思想是从栅格化到transfoemer的矢量化建模，整体架构如下，BEV Encoder用于编码输入的环视图像，并将其转化为鸟瞰图视角（BEV）下的特征图；Vectorized Motion Transformer提取场景中的动态目标信息，实现动态目标检测和矢量化的轨迹预测；Vectorized Map Transformer提取场景中矢量化的静态元素信息（如车道线，路沿和人行道）；Planning Transformer以隐式的动静态场景特征作为输入，提取其中与驾驶决策规划相关的信息，并完成自动驾驶车辆的轨迹规划。
+    <p>本文是介绍了如何快速搭建一个 hugo 博客网站，设置 PaperMod 主题，并构建一个自动发布的博客系统。
+0x01 快速开始 1、软件安装：软件包链接Releases · gohugoio/hugo，建议安装带extended的扩展版本。
+# 下载 wget hugo_extended_0.xxx.x_linux-amd64.deb # 安装 sudo dpkg -i hugo_extended_0.xxx.x_linux-amd64.deb # 验证 hugo version 2、博客发布，访问http://localhost:1313/，查看渲染的博客内容。
+# 创建博客站点，yaml配置方式，默认是toml配置方式 hugo new site blog --format yaml # 进入博客 cd blog # 创建文章 hugo new posts/first_post.md # 博客发布 hugo server --disableFastRender --navigateToChanged --environment pruction --bind 0.0.0.0 0x02 适配主题 1、主题安装，主题库链接hugo-PaperMod，其他主题可以参考themes。
+# 进入博客 cd blog # 下载主题（依赖git，需要提前安装git） git init git submodule add --depth=1 https://github.com/adityatelange/hugo-PaperMod.git themes/PaperMod 2、主题适配，参考hugo-PaperMod文档，手动复制config.yml内容到 hugo.yaml，注意提前备份hugo.yaml。
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-11-02T17:37:36+00:00'>2026年11月2日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to 论文阅读之自动驾驶端到端专题" href="https://yangly0.github.io/posts/20261102173736/"></a>
+<span title='2024-11-23T21:51:51+00:00'>2024年11月23日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
+  <a class="entry-link" aria-label="post link to 如何搭建一个博客系统？" href="https://yangly0.github.io/posts/20241123215151/"></a>
 </article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">论文阅读之模型部署、量化
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>部署论文 部署，link, A White Paper on Neural Network Quantization </p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-02T17:21:42+00:00'>2026年11月2日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to 论文阅读之模型部署、量化" href="https://yangly0.github.io/posts/20261102172142/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">论文阅读之数据集
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>数据集 Nuscence COCO https://aistudio.baidu.com/dataset/detail/7122/file
-https://cocodataset.org/#home
-</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-02T17:20:46+00:00'>2026年11月2日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to 论文阅读之数据集" href="https://yangly0.github.io/posts/20261102172046/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">论文阅读之计算机视觉
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>计算机视觉之图像分类任务 ViT(2020/10) An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale, Google, 2022
-论文链接：https://arxiv.org/pdf/2010.11929
-参考：https://zhuanlan.zhihu.com/p/445122996
-论文中最核心的结论是，当拥有足够多的数据进行预训练的时候，ViT的表现就会超过CNN，突破transformer缺少归纳偏置的限制，可以在下游任务中获得较好的迁移效果。
-整体思路：ViT将输入图片分为多个patch（16x16），再将每个patch投影为固定长度的向量送入Transformer，后续encoder的操作和原始Transformer中完全相同。但是因为对图片分类，因此在输入序列中加入一个特殊的token，该token对应的输出即为最后的类别预测。
-Patch embedding：用分块思想将图像转换为序列，输入序列长度W/16 x H/16，每个patch维度16x16x3。
-这里主要是为了模型结构同原始的transformer解决，采用了类似于BERT的做法，加入特殊字符cls，因此patch维度是16x16x3&#43;1，最终会将特殊字符cls对于的输出z^0_L作为encoder的最终输出，表示image presentation（另一种做法，不加cls字符，对所有的tokens的输出做平均，再接一个MLP进行图像分类）。
-Positional encoding：可学习位置编码，这里若有9个patch（3x3），那么1D位置编码就是1到9，如果是2维位置编码就是11，12，……，33，如。位置编码的大小同embedding维度大相同，位置编码结果和embedding是相加操作，得到带位置编码的embedding信息。
-多头注意力机制，多组QKV，每组的维度是原维度/多头数量，最后拼接输出
-进一步讨论了CNN&#43;Transformer，结合CNN的归纳偏置特征和Transformer的全局归纳建模能力，先用CNN提取16x16的特征图，拉成一共向量，长度为196，后续操作和ViT相同。
-Transformer（2017/06） Attention Is All You Need
-论文链接：https://arxiv.org/abs/1706.03762
-论文提出了基于注意力机制的全新网络Transformer架构。
-整个论文，内容解析，Abstract中主要强调了老方法现状、新方法、对应实验效果以及额外特点，Introduction中阐述了循环神经网络优点和缺点、注意力机制优点、本文方法及优点，Background中介绍了减少序列计算量，自注意力，端到端记忆网络三个方面。
-网络架构：宏观上采用编码-解码架构，微观上以注意力机制和全连接层实现；而编码层是 N个 多头自注意力机制、逐点全连接前馈网络、残差连接以及层归一化，解码层则类似，不过是把对多头自注意力机制引进掩码机制，自注意力机制改为交叉注意力机制。
-注意力机制中QKV含义：Q表示查询向量，当前位置希望获得的信息，可类比搜索关键词；K表示关键向量，序列中各位置能提供的信息，可类比索引；V表示数值向量，当查询和键匹配时，实际从各位置获取的实际内容，可类比实际内容。因此，Q和K的相似度或匹配程度决定输出V的权重大小。注意力机制公式 如下：Attention(Q,K,V) = softmax(\frac{QK^T}{\sqrt{d_k}})V。
-自注意力机制和交叉注意力机制？
-多头注意力机制？
-暂时无法在飞书文档外展示此内容
-位置编码：位置编码本质上是为了解决transformer的位置不变性（位置和空间不敏感），论文采用了正余弦位置编码，参考[link]，对于序列中每个位置pos，隐藏层维度大小d_{model}、隐藏层中的每个维度索引i，位置编码的第i个原始PE(pos, 2i) 和 PE(pos, 2i&#43;1) 分布通过正弦和余弦函数计算： PE(pos, 2i) = \sin(\frac{pos}{10000^{2i/d_{model}}}), PE(pos, 2i&#43;1) = \cos(\frac{pos}{10000^{2i/d_{model}}})
-分子项：分子项用来表示位置关系，对于固定的维度i来说，位置pos的变化，会导致PE编码呈现周期变化。
-分母项：分母项用来表示维度关系，控制位置编码的频率衰减速度，对于固定的位置pos来说，高频维度（低i值，变化敏感）对应短距离（相对位置）依赖，低频维度（高i值，变化缓慢）对应长距离（全局位置）依赖。而这里常数10000是波长，用来控制不同维度之间的频率差异，让不同维度的正余弦函数具有不同的周期。
-实现上，可以用对数优化求解过程 \frac{1}{10000^{2i/d_{model}}} = exp(-(2i)*ln(10000) /d_{model})。
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-02T16:16:00+00:00'>2026年11月2日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to 论文阅读之计算机视觉" href="https://yangly0.github.io/posts/20261102161600/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">论文阅读之图像分割
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>计算机视觉之图像分割 FCN(2014/11) FCN: Fully Convolutional Networks for Semantic Segmentation
-论文链接：https://arxiv.org/abs/1411.4038v1
-FCN，语义分割开山之作，后续 U-Net、SegNet、DeepLab 等系列分割网络都是该思想的拓展。论文的核心贡献点是提出了FCN全卷积网络架构，将图像分割升级到像素级语义分割任务，主要解决了两个问题，一是将传统卷积神经网络（CNN）的全连接层替换为卷积层，解决了全连接导致空间信息损失的问题，同时可以支持任意尺寸输入；二是提出了反卷积上采样和跳跃连接，解决了下采样分辨率丢失的问题。
-可参考：https://www.cnblogs.com/carpell/p/18883197
-SegNet DeconvNet U-Net(2015/03) U-Net: Convolutional Networks for Biomedical Image Segmentation
-论文链接：https://arxiv.org/abs/1505.04597
-参考：https://www.cnblogs.com/carpell/p/18908044
-U-net的设计初衷是为了解决医学图像分割中的挑战，即小样本问题以及高精度需求。
-PSPNet Mask R-CNN 链接：https://zhuanlan.zhihu.com/p/75333140
-DeepLab V1 DeepLab V1：Semantic Image Segmentation with Deep Convolutional Nets and Fully Connected CRFs
-参考link，一是空洞卷积解决池化导致丢失信息，二是引进条件随机场；（CRF）优化分割精度；
-DeepLab V2 DeepLab V2：DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs
-（1）ASPP解决池化（提高感受野）导致细节损失和边界模糊；（2）ResNet ；（3）多学习率；
-DeepLab V3 DeepLab V3：Rethinking Atrous Convolution for Semantic Image Segmentation
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-02T16:15:47+00:00'>2026年11月2日</span>&nbsp;·&nbsp;<span>Yangly</span></footer>
-  <a class="entry-link" aria-label="post link to 论文阅读之图像分割" href="https://yangly0.github.io/posts/20261102161547/"></a>
-</article>
-<footer class="page-footer">
-  <nav class="pagination">
-    <a class="next" href="https://yangly0.github.io/posts/page/2/">下一页&nbsp;&nbsp;»
-    </a>
-  </nav>
-</footer>
     </main>
     
 <footer class="footer">
