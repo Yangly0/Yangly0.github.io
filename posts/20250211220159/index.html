@@ -2,11 +2,9 @@
 <html lang="zh" dir="auto" data-theme="light">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>个人密码管理器vaultwarden | 所见所思</title>
-<meta name="keywords" content="技术, 工具">
 <meta name="description" content="本文是自建vaultwarden，实现个人密码管理。
 描述
 Vaultwarden，Bitwarden 客户端 API 的替代服务器实现，用 Rust 编写并与官方 Bitwarden 客户端兼容，非常适合运行官方资源密集型服务可能不理想的自托管部署。
@@ -61,9 +59,7 @@ services:
 <link rel="icon" type="image/png" sizes="16x16" href="https://yangly0.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://yangly0.github.io/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://yangly0.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://yangly0.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" hreflang="zh" href="https://yangly0.github.io/posts/20250211220159/">
 <noscript>
     <style>
@@ -385,9 +381,13 @@ Vaultwarden下image镜像为1.30.5，最新版本网页端无法登录； Vaultw
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
             const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 target.scrollIntoView({
                     behavior: "smooth"

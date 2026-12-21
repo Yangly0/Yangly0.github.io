@@ -2,11 +2,9 @@
 <html lang="zh" dir="auto" data-theme="light">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>工具 | 所见所思</title>
-<meta name="keywords" content="">
 <meta name="description" content="个人博客">
 <meta name="author" content="Yangly">
 <link rel="canonical" href="https://yangly0.github.io/tags/%E5%B7%A5%E5%85%B7/">
@@ -15,9 +13,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="https://yangly0.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://yangly0.github.io/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://yangly0.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://yangly0.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="https://yangly0.github.io/tags/%E5%B7%A5%E5%85%B7/index.xml" title="rss">
 <link rel="alternate" hreflang="zh" href="https://yangly0.github.io/tags/%E5%B7%A5%E5%85%B7/">
 <noscript>
@@ -207,9 +203,13 @@ Vaultwarden下image镜像为1.30.5，最新版本网页端无法登录； Vaultw
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
             const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 target.scrollIntoView({
                     behavior: "smooth"
